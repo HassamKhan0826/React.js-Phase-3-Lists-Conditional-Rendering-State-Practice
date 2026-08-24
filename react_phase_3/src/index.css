@@ -1,0 +1,382 @@
+/* ===== RESET & BASE ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== APP CONTAINER ===== */
+.app {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-container {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 680px;
+  width: 100%;
+  padding: 35px 40px 40px;
+  transition: transform 0.3s ease;
+  animation: fadeInUp 0.6s ease;
+}
+
+.app-container:hover {
+  transform: translateY(-5px);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== HEADER ===== */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header-icon {
+  font-size: 48px;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2d3748;
+  letter-spacing: -0.5px;
+}
+
+.header-subtitle {
+  color: #718096;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.header-line {
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* ===== CONTROLS ===== */
+.controls {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.btn-toggle-products {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: #edf2f7;
+  color: #4a5568;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-toggle-products:hover {
+  background: #e2e8f0;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.btn-toggle-products:active {
+  transform: translateY(0);
+}
+
+/* ===== SELECTED PRODUCT ===== */
+.selected-product {
+  background: #f7fafc;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.3s ease;
+}
+
+.selected-product h3 {
+  font-size: 14px;
+  color: #4a5568;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.selected-product-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.selected-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.selected-price {
+  font-size: 18px;
+  font-weight: 600;
+  color: #667eea;
+  background: rgba(102, 126, 234, 0.12);
+  padding: 2px 14px;
+  border-radius: 20px;
+}
+
+.no-selection {
+  color: #a0aec0;
+  font-size: 15px;
+  padding: 4px 0;
+}
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== PRODUCT CARD ===== */
+.product-card {
+  background: #f7fafc;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px 16px;
+  text-align: center;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  border-color: #667eea;
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.15);
+}
+
+.product-icon {
+  font-size: 40px;
+  margin-bottom: 4px;
+}
+
+.product-info {
+  flex: 1;
+}
+
+.product-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 4px;
+}
+
+.product-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.btn-select {
+  padding: 8px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  width: 100%;
+  max-width: 120px;
+}
+
+.btn-select:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-select:active {
+  transform: scale(0.95);
+}
+
+/* ===== HIDDEN MESSAGE ===== */
+.hidden-message {
+  text-align: center;
+  padding: 40px 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.hidden-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.hidden-message p {
+  color: #4a5568;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.hidden-subtext {
+  color: #a0aec0;
+  font-size: 13px;
+  display: block;
+  margin-top: 4px;
+}
+
+/* ===== PRODUCT COUNT ===== */
+.product-count {
+  text-align: center;
+  padding-top: 16px;
+  border-top: 1px solid #edf2f7;
+  color: #a0aec0;
+  font-size: 13px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 480px) {
+  .app-container {
+    padding: 24px 18px 30px;
+  }
+
+  .header h1 {
+    font-size: 22px;
+  }
+
+  .header-icon {
+    font-size: 36px;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .product-card {
+    flex-direction: row;
+    padding: 14px 18px;
+    text-align: left;
+    gap: 14px;
+  }
+
+  .product-icon {
+    font-size: 32px;
+    margin-bottom: 0;
+  }
+
+  .product-info {
+    flex: 1;
+    text-align: left;
+  }
+
+  .btn-select {
+    max-width: 80px;
+    padding: 6px 16px;
+    font-size: 12px;
+  }
+
+  .selected-product-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .selected-name {
+    font-size: 18px;
+  }
+
+  .btn-toggle-products {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .app-container {
+    padding: 18px 12px 24px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .product-card {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .product-info {
+    text-align: center;
+    width: 100%;
+  }
+
+  .btn-select {
+    max-width: 100%;
+  }
+}
